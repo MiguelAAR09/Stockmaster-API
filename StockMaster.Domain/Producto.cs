@@ -13,6 +13,27 @@ public class Producto
     public bool Activo { get; set; } = true;
 
     public List<Alerta> Alertas { get; set; } = new List<Alerta>();
+
+    public bool TieneStockBajo()
+    {
+        return Stock < StockMinimo;
+    }
+
+    public Alerta? CrearAlertaPorStockBajo()
+    {
+        if (!TieneStockBajo())
+        {
+            return null;
+        }
+
+        return new Alerta
+        {
+            ProductoId = Id,
+            Descripcion = $"Alerta: El stock de '{Nombre}' bajó a {Stock} unidades.",
+            Fecha = DateTime.UtcNow,
+            Estado = EstadoAlerta.Pendiente
+        };
+    }
 }
 
 
