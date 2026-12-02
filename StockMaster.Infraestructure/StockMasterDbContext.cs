@@ -64,16 +64,6 @@ public class StockMasterDbContext : DbContext
         .IsUnique()
         .HasFilter("\"Activo\" = true");
 
-        // Borrado lógico: toda consulta sobre Productos ignora los inactivos.
-        // Para ver inactivos (historial, auditoría) usar .IgnoreQueryFilters([FiltroProductosActivos])
-        modelBuilder.Entity<Producto>()
-        .HasQueryFilter(FiltroProductosActivos, p => p.Activo);
-
-        // Las alertas de un producto desactivado también se ocultan (siguen en la BD).
-        // Mismo nombre: IgnoreQueryFilters([FiltroProductosActivos]) apaga ambos filtros
-        modelBuilder.Entity<Alerta>()
-        .HasQueryFilter(FiltroProductosActivos, a => a.Producto!.Activo);
-
         // Concurrencia optimista: Npgsql mapea esta propiedad sombra a la columna de sistema xmin
         // (no crea columna). Si dos operaciones descuentan stock del mismo producto a la vez,
         // la segunda falla con DbUpdateConcurrencyException en lugar de pisar a la primera.

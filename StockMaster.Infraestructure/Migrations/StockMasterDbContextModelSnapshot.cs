@@ -47,7 +47,7 @@ namespace StockMaster.Infraestructure.Migrations
 
                     b.HasIndex("ProductoId");
 
-                    b.ToTable("Alertas");
+                    b.ToTable("Alertas", (string)null);
                 });
 
             modelBuilder.Entity("StockMaster.Domain.Cliente", b =>
@@ -97,7 +97,7 @@ namespace StockMaster.Infraestructure.Migrations
                     b.HasIndex("UsuarioId")
                         .IsUnique();
 
-                    b.ToTable("Clientes");
+                    b.ToTable("Clientes", (string)null);
                 });
 
             modelBuilder.Entity("StockMaster.Domain.DetallePedido", b =>
@@ -127,7 +127,7 @@ namespace StockMaster.Infraestructure.Migrations
 
                     b.HasIndex("ProductoId");
 
-                    b.ToTable("DetallesPedidos");
+                    b.ToTable("DetallesPedidos", (string)null);
                 });
 
             modelBuilder.Entity("StockMaster.Domain.Pedido", b =>
@@ -155,7 +155,7 @@ namespace StockMaster.Infraestructure.Migrations
 
                     b.HasIndex("ClienteId");
 
-                    b.ToTable("Pedidos");
+                    b.ToTable("Pedidos", (string)null);
                 });
 
             modelBuilder.Entity("StockMaster.Domain.Producto", b =>
@@ -200,7 +200,7 @@ namespace StockMaster.Infraestructure.Migrations
                         .IsUnique()
                         .HasFilter("\"Activo\" = true");
 
-                    b.ToTable("Productos", t =>
+                    b.ToTable("Productos", null, t =>
                         {
                             t.HasCheckConstraint("CK_Productos_StockMinimo_NoNegativo", "\"StockMinimo\" >= 0");
 
@@ -239,7 +239,7 @@ namespace StockMaster.Infraestructure.Migrations
                     b.HasIndex("Correo")
                         .IsUnique();
 
-                    b.ToTable("Usuarios");
+                    b.ToTable("Usuarios", (string)null);
                 });
 
             modelBuilder.Entity("StockMaster.Domain.Alerta", b =>
