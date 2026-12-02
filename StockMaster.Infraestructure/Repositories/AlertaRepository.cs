@@ -19,6 +19,14 @@ public class AlertaRepository : IAlertaRepository
         return await _context.Alertas.FirstOrDefaultAsync(a => a.Id == id);
     }
 
+    public Task<bool> ExisteAlertaPendienteAsync(int productoId)
+    {
+        return _context.Alertas.AnyAsync(alerta =>
+            alerta.ProductoId == productoId &&
+            (alerta.Estado == EstadoAlerta.Pendiente ||
+             alerta.Estado == EstadoAlerta.En_revision));
+    }
+
     public async Task AgregarAlertaAsync(Alerta alerta)
     {
         await _context.Alertas.AddAsync(alerta);

@@ -29,17 +29,10 @@ public class EditarStockUseCase
 
         productoExistente.Stock = stockNuevo;
 
-        if (productoExistente.Stock < productoExistente.StockMinimo)
+        var nuevaAlerta = productoExistente.CrearAlertaPorStockBajo();
+        if (nuevaAlerta is not null &&
+            !await _unitOfWork.Alertas.ExisteAlertaPendienteAsync(productoExistente.Id))
         {
-            var nuevaAlerta = new Alerta
-            {
-                ProductoId = productoExistente.Id,
-                Descripcion = $"Alerta: El stock de '{productoExistente.Nombre}' bajó a {productoExistente.Stock} unidades.",
-                Fecha = DateTime.UtcNow,
-                Estado = EstadoAlerta.Pendiente
-            };
-
-            // Accedes al repositorio a través de _unitOfWork.Alertas
             await _unitOfWork.Alertas.AgregarAlertaAsync(nuevaAlerta);
         }
 

@@ -93,16 +93,10 @@ public class CrearPedidoUseCase
             await _unitOfWork.Productos.ActualizarAsync(producto);
 
             // c) Alerta de stock crítico si aplica
-            if (producto.Stock < producto.StockMinimo)
+            var nuevaAlerta = producto.CrearAlertaPorStockBajo();
+            if (nuevaAlerta is not null &&
+                !await _unitOfWork.Alertas.ExisteAlertaPendienteAsync(productoId))
             {
-                var nuevaAlerta = new Alerta
-                {
-                    ProductoId = producto.Id,
-                    Descripcion = $"Alerta: El stock de '{producto.Nombre}' ha bajado a {producto.Stock} unidades tras el pedido.",
-                    Fecha = DateTime.UtcNow,
-                    Estado = EstadoAlerta.Pendiente
-                };
-
                 await _unitOfWork.Alertas.AgregarAlertaAsync(nuevaAlerta);
             }
 

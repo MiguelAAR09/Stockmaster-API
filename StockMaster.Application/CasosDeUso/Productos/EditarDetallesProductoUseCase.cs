@@ -13,7 +13,7 @@ public class EditarDetalleProductoUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Producto> EjecutarAsync(int id, ProductoDTO dto)
+    public async Task<Producto> EjecutarAsync(int id, EditarDetalleProductoDTO dto)
     {
         // 1. Verificar existencia
         var productoExistente = await _unitOfWork.Productos.ObtenerPorIdAsync(id);
@@ -41,11 +41,6 @@ public class EditarDetalleProductoUseCase
             throw new ArgumentException("El precio del producto debe ser mayor a cero.");
         }
 
-        if (dto.Stock < 0)
-        {
-            throw new ArgumentException("El stock del producto no puede ser negativo.");
-        }
-
         if (dto.StockMinimo < 0)
         {
             throw new ArgumentException("El stock mínimo del producto no puede ser negativo.");
@@ -55,7 +50,6 @@ public class EditarDetalleProductoUseCase
         productoExistente.Nombre = dto.Nombre.Trim();
         productoExistente.Categoria = dto.Categoria;
         productoExistente.PrecioUnitario = dto.PrecioUnitario;
-        productoExistente.Stock = dto.Stock;
         productoExistente.StockMinimo = dto.StockMinimo;
 
         // 6. Guardar cambios
