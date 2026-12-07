@@ -1,5 +1,9 @@
 using System.Text;
 using StockMaster.Infraestructure;
+using StockMaster.Application.CasosDeUso.Autenticacion;
+using StockMaster.Application.CasosDeUso.Productos;
+using StockMaster.Application.CasosDeUso.Pedidos;
+using StockMaster.Application.CasosDeUso.Alertas;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -7,6 +11,26 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Registro de dependencias - Inyección de servicios de infraestructura
 builder.Services.AddInfraestructureServices(builder.Configuration);
+
+// Casos de uso - Autenticación
+builder.Services.AddScoped<RegistrarClienteUseCase>();
+builder.Services.AddScoped<RegistrarAdministradorUseCase>();
+builder.Services.AddScoped<LoginUseCase>();
+
+// Casos de uso - Productos
+builder.Services.AddScoped<CrearProductoUseCase>();
+builder.Services.AddScoped<ConsultarProductosUseCase>();
+builder.Services.AddScoped<EditarDetalleProductoUseCase>();
+builder.Services.AddScoped<EditarStockUseCase>();
+builder.Services.AddScoped<DesactivarProductoUseCase>();
+
+// Casos de uso - Pedidos
+builder.Services.AddScoped<CrearPedidoUseCase>();
+builder.Services.AddScoped<ConsultarPedidosUseCase>();
+
+// Casos de uso - Alertas
+builder.Services.AddScoped<ConsultarRegistroAlertasUseCase>();
+builder.Services.AddScoped<ActualizarEstadoAlertasUseCase>();
 
 // Controladores y Swagger
 builder.Services.AddControllers();

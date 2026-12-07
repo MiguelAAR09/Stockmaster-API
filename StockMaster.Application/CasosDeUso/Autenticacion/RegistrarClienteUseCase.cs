@@ -15,7 +15,7 @@ public class RegistrarClienteUseCase
         _passwordHasher = passwordHasher;
     }
 
-    public async Task<Cliente> EjecutarAsync(RegistrarClienteDTO dto)
+    public async Task<RespuestaRegistrarUsuarioDTO> EjecutarAsync(RegistrarClienteDTO dto)
     {
         // 2. Buscamos si el usuario ya existe en la tabla de Usuarios
         var usuarioExistente = await _unitOfWork.Usuarios.ObtenerUsuarioPorCorreoAsync(dto.Correo);
@@ -54,6 +54,13 @@ public class RegistrarClienteUseCase
 
         await _unitOfWork.SaveChangesAsync();
 
-        return nuevoCliente;
+        return new RespuestaRegistrarUsuarioDTO
+        {
+            Id = nuevoUsuario.Id,
+            Nombre = nuevoUsuario.Nombre,
+            Correo = nuevoUsuario.Correo,
+            Rol = nuevoUsuario.Rol.ToString(),
+            Activo = nuevoUsuario.Activo
+        };
     }
 }
