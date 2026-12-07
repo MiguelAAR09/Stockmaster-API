@@ -20,6 +20,7 @@ builder.Services.AddScoped<LoginUseCase>();
 // Casos de uso - Productos
 builder.Services.AddScoped<CrearProductoUseCase>();
 builder.Services.AddScoped<ConsultarProductosUseCase>();
+builder.Services.AddScoped<ConsultarProductoPorIdUseCase>();
 builder.Services.AddScoped<EditarDetalleProductoUseCase>();
 builder.Services.AddScoped<EditarStockUseCase>();
 builder.Services.AddScoped<DesactivarProductoUseCase>();
@@ -36,6 +37,9 @@ builder.Services.AddScoped<ActualizarEstadoAlertasUseCase>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Errores no controlados (p. ej. la base de datos no responde) se devuelven como 500 en formato ProblemDetails
+builder.Services.AddProblemDetails();
 
 // Lectura de clave secreta JWT
 var jwtKey = builder.Configuration["Jwt:Key"]
@@ -64,6 +68,9 @@ builder.Services.AddAuthentication(options =>
 });
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {

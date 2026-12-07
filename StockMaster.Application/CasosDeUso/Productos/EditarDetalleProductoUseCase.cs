@@ -13,7 +13,7 @@ public class EditarDetalleProductoUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Producto> EjecutarAsync(int id, ProductoDTO dto)
+    public async Task<RespuestaProductoDTO> EjecutarAsync(int id, ProductoDTO dto)
     {
         // 1. Verificar existencia
         var productoExistente = await _unitOfWork.Productos.ObtenerPorIdAsync(id);
@@ -62,6 +62,14 @@ public class EditarDetalleProductoUseCase
         await _unitOfWork.Productos.ActualizarAsync(productoExistente);
         await _unitOfWork.SaveChangesAsync();
 
-        return productoExistente;
+        return new RespuestaProductoDTO
+        {
+            Id = productoExistente.Id,
+            Nombre = productoExistente.Nombre,
+            Categoria = productoExistente.Categoria.ToString(),
+            PrecioUnitario = productoExistente.PrecioUnitario,
+            Stock = productoExistente.Stock,
+            StockMinimo = productoExistente.StockMinimo
+        };
     }
 }

@@ -12,7 +12,7 @@ public class CrearProductoUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<Producto> EjecutarAsync(ProductoDTO producto)
+    public async Task<RespuestaProductoDTO> EjecutarAsync(ProductoDTO producto)
     {
 
         if (string.IsNullOrWhiteSpace(producto.Nombre))
@@ -54,6 +54,14 @@ public class CrearProductoUseCase
         await _unitOfWork.Productos.AgregarAsync(nuevoProducto);
         await _unitOfWork.SaveChangesAsync();
 
-        return nuevoProducto;
+        return new RespuestaProductoDTO
+        {
+            Id = nuevoProducto.Id,
+            Nombre = nuevoProducto.Nombre,
+            Categoria = nuevoProducto.Categoria.ToString(),
+            PrecioUnitario = nuevoProducto.PrecioUnitario,
+            Stock = nuevoProducto.Stock,
+            StockMinimo = nuevoProducto.StockMinimo
+        };
     }
 }

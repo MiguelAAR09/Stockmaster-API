@@ -1,7 +1,7 @@
 namespace StockMaster.Application.CasosDeUso.Productos;
 
-using StockMaster.Domain;
 using StockMaster.Application.Interfaces;
+using StockMaster.Application.DTOs;
 
 public class ConsultarProductosUseCase
 {
@@ -12,8 +12,18 @@ public class ConsultarProductosUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<IEnumerable<Producto>> EjecutarAsync()
+    public async Task<IEnumerable<RespuestaProductoDTO>> EjecutarAsync()
     {
-        return await _unitOfWork.Productos.ObtenerTodosAsync();
+        var productos = await _unitOfWork.Productos.ObtenerTodosAsync();
+
+        return productos.Select(p => new RespuestaProductoDTO
+        {
+            Id = p.Id,
+            Nombre = p.Nombre,
+            Categoria = p.Categoria.ToString(),
+            PrecioUnitario = p.PrecioUnitario,
+            Stock = p.Stock,
+            StockMinimo = p.StockMinimo
+        }).ToList();
     }
 }
