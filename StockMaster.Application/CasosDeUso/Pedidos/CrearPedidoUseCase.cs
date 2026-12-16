@@ -50,9 +50,9 @@ public class CrearPedidoUseCase
         foreach (var productoId in cantidadesPorProducto.Keys)
         {
             var productoBD = await _unitOfWork.Productos.ObtenerPorIdAsync(productoId);
-            // Producto inexistente o desactivado: el error está en el body enviado (400), no en la URL.
-            // Activo se revisa aquí porque el repositorio no filtra los productos inactivos.
-            if (productoBD == null || !productoBD.Activo)
+            // Producto inexistente o desactivado (el filtro global lo devuelve como null):
+            // el error está en el body enviado (400), no en la URL.
+            if (productoBD == null)
             {
                 throw new ArgumentException($"No existe un producto disponible con el ID {productoId}.");
             }
