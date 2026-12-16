@@ -28,6 +28,9 @@ builder.Services.AddScoped<DesactivarProductoUseCase>();
 // Casos de uso - Pedidos
 builder.Services.AddScoped<CrearPedidoUseCase>();
 builder.Services.AddScoped<ConsultarPedidosUseCase>();
+builder.Services.AddScoped<ConsultarMisPedidosUseCase>();
+builder.Services.AddScoped<ConsultarPedidoPorIdUseCase>();
+builder.Services.AddScoped<ConsultarPedidosPorClienteUseCase>();
 
 // Casos de uso - Alertas
 builder.Services.AddScoped<ConsultarRegistroAlertasUseCase>();

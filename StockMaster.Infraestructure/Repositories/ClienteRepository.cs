@@ -18,6 +18,11 @@ public class ClienteRepository : IClienteRepository
         return await _context.Clientes.FirstOrDefaultAsync(c => c.Id == id);
     }
 
+    public async Task<Cliente?> ObtenerClientePorUsuarioIdAsync(int usuarioId)
+    {
+        return await _context.Clientes.FirstOrDefaultAsync(c => c.UsuarioId == usuarioId);
+    }
+
     public async Task<Cliente?> ObtenerClientePorCorreoAsync(string correo)
     {
         return await _context.Clientes.FirstOrDefaultAsync(c => c.CorreoContacto == correo);

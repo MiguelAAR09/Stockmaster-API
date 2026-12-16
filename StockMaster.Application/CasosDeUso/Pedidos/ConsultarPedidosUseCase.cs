@@ -1,8 +1,9 @@
 namespace StockMaster.Application.CasosDeUso.Pedidos;
 
-using StockMaster.Domain;
 using StockMaster.Application.Interfaces;
+using StockMaster.Application.DTOs;
 
+// Todos los pedidos del sistema (uso de administrador), del más reciente al más antiguo.
 public class ConsultarPedidosUseCase
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -12,9 +13,9 @@ public class ConsultarPedidosUseCase
         _unitOfWork = unitOfWork;
     }
 
-    public async Task<IEnumerable<Pedido>> EjecutarAsync()
+    public async Task<IEnumerable<RespuestaPedidoDTO>> EjecutarAsync()
     {
-        return await _unitOfWork.Pedidos.ObtenerTodosAsync();
+        var pedidos = await _unitOfWork.Pedidos.ObtenerTodosAsync();
+        return pedidos.Select(PedidoMapper.ADto).ToList();
     }
-
 }
