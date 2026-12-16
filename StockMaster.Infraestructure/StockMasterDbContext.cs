@@ -71,9 +71,16 @@ public class StockMasterDbContext : DbContext
         .HasQueryFilter(FiltroProductosActivos, p => p.Activo);
 
         // Las alertas de un producto desactivado también se ocultan (siguen en la BD).
-        // Mismo nombre: IgnoreQueryFilters([FiltroProductosActivos]) apaga ambos filtros
+        // Mismo nombre: IgnoreQueryFilters([FiltroProductosActivos]) apaga todos los filtros de este grupo
         modelBuilder.Entity<Alerta>()
         .HasQueryFilter(FiltroProductosActivos, a => a.Producto!.Activo);
+
+        // DetallePedido -> Producto es requerida: sin un filtro equivalente, incluir los detalles
+        // con su producto haría un INNER JOIN filtrado y perdería líneas en silencio (aviso 10622 de EF).
+        // Así el comportamiento es coherente: por defecto se ocultan, y el historial de pedidos
+        // debe usar IgnoreQueryFilters([FiltroProductosActivos]) para ver todas las líneas.
+        modelBuilder.Entity<DetallePedido>()
+        .HasQueryFilter(FiltroProductosActivos, d => d.Producto!.Activo);
 
         // Concurrencia optimista: Npgsql mapea esta propiedad sombra a la columna de sistema xmin
         // (no crea columna). Si dos operaciones descuentan stock del mismo producto a la vez,
