@@ -6,6 +6,7 @@ using StockMaster.Application.CasosDeUso.Pedidos;
 using StockMaster.Application.CasosDeUso.Alertas;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,7 +40,26 @@ builder.Services.AddScoped<ActualizarEstadoAlertasUseCase>();
 // Controladores y Swagger
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    // Mismo nombre en la definición y en el requisito: así se enlazan ("Bearer")
+    const string esquemaJwt = JwtBearerDefaults.AuthenticationScheme;
+
+    // Declara que la API usa tokens JWT enviados en el header Authorization: Bearer <token>
+    options.AddSecurityDefinition(esquemaJwt, new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "Pega solo el token JWT obtenido en /api/auth/login (sin el prefijo 'Bearer')."
+    });
+
+    // Aplica el esquema a los endpoints: Swagger UI envía el token en cada petición
+    options.AddSecurityRequirement(documento => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference(esquemaJwt, documento)] = []
+    });
+});
 
 // Errores no controlados (p. ej. la base de datos no responde) se devuelven como 500 en formato ProblemDetails
 builder.Services.AddProblemDetails();
