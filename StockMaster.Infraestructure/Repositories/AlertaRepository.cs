@@ -29,9 +29,11 @@ public class AlertaRepository : IAlertaRepository
         return await _context.Alertas.Where(a => a.ProductoId == productoId).ToListAsync();
     }
 
-    public async Task<IEnumerable<Alerta>> ObtenerTodasLasAlertasAsync()
+    public async Task<IEnumerable<Alerta>> ObtenerTodasLasAlertasConProductoAsync()
     {
-        return await _context.Alertas.ToListAsync();
+        return await _context.Alertas
+            .Include(a => a.Producto)
+            .ToListAsync();
     }
 
     public Task ActualizarAlertaAsync(Alerta alerta)
